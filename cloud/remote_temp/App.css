@@ -1,0 +1,723 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ============================================
+   FULL RED THEME - Armadillo Professional
+   ============================================ */
+
+:root {
+    /* Background Colors - Deep dark with red undertones */
+    --bg-primary: #0a0505;
+    --bg-secondary: #120909;
+    --bg-tertiary: #1a0e0e;
+    --bg-elevated: #150a0a;
+
+    /* Red Theme Palette - Complete Spectrum */
+    --red-50: #fef2f2;
+    --red-100: #fee2e2;
+    --red-200: #fecaca;
+    --red-300: #fca5a5;
+    --red-400: #f87171;
+    --red-500: #ef4444;
+    --red-600: #dc2626;
+    --red-700: #b91c1c;
+    --red-800: #991b1b;
+    --red-900: #7f1d1d;
+    --red-950: #450a0a;
+
+    /* Border Colors - All Red Tones */
+    --border-default: rgba(220, 38, 38, 0.3);
+    --border-muted: #2a1515;
+    --border-subtle: rgba(254, 202, 202, 0.08);
+    --border-red: rgba(239, 68, 68, 0.5);
+    --border-accent: rgba(248, 113, 113, 0.4);
+
+    /* Text Colors - White and Light Reds for Readability */
+    --text-primary: #ffffff;
+    --text-secondary: #fecaca;
+    --text-muted: #b08080;
+    --text-link: #fca5a5;
+    --text-on-red: #ffffff;
+    --text-on-red-light: #fef2f2;
+
+    /* Accent Colors - ALL RED SPECTRUM */
+    --accent-primary: #dc2626;
+    --accent-primary-light: #ef4444;
+    --accent-primary-dark: #b91c1c;
+    --accent-blue: #f87171;
+    /* Light Red instead of Blue */
+    --accent-green: #fca5a5;
+    /* Soft Pink-Red instead of Green */
+    --accent-yellow: #ffb3b3;
+    /* Light Coral instead of Yellow */
+    --accent-orange: #ff8a8a;
+    /* Salmon Red instead of Orange */
+    --accent-red: #dc2626;
+    --accent-purple: #e57373;
+    /* Dusty Rose instead of Purple */
+    --accent-cyan: #ffcdd2;
+    /* Pale Pink instead of Cyan */
+    --armadillo-red: #dc2626;
+    --armadillo-red-light: #ef4444;
+    --armadillo-red-dark: #991b1b;
+    --armadillo-red-deep: #7f1d1d;
+
+    /* Collapsed Sidemenu Colors */
+    --sidebar-collapsed-bg: linear-gradient(180deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%);
+    --sidebar-collapsed-border: rgba(239, 68, 68, 0.5);
+    --sidebar-collapsed-text: #ffffff;
+    --sidebar-collapsed-icon: #fef2f2;
+    --sidebar-collapsed-hover: rgba(254, 226, 226, 0.15);
+
+    /* Semantic Colors - Functional */
+    --success: #4ade80;
+    /* Vibrant green for online, increases, positive */
+    --success-subtle: rgba(74, 222, 128, 0.15);
+    --warning: #fbbf24;
+    /* Amber for warnings, medium severity */
+    --warning-subtle: rgba(251, 191, 36, 0.15);
+    --danger: #ef4444;
+    /* Bright red for danger, critical, high severity */
+    --danger-subtle: rgba(239, 68, 68, 0.15);
+    --info: #60a5fa;
+    /* Soft blue for info, neutral states */
+    --info-subtle: rgba(96, 165, 250, 0.15);
+
+    /* Severity Colors - For Threat Levels */
+    --severity-critical: #dc2626;
+    /* Deep red - Critical */
+    --severity-high: #f87171;
+    /* Light red - High */
+    --severity-medium: #fbbf24;
+    /* Amber - Medium */
+    --severity-low: #4ade80;
+    /* Green - Low */
+    --severity-info: #60a5fa;
+    /* Blue - Informational */
+
+    /* Status Colors */
+    --status-online: #4ade80;
+    /* Vibrant green */
+    --status-offline: #6b7280;
+    /* Gray */
+    --status-warning: #fbbf24;
+    /* Amber */
+    --status-error: #ef4444;
+    /* Red */
+    --status-increase: #4ade80;
+    /* Green for positive change */
+    --status-decrease: #ef4444;
+    /* Red for negative change */
+
+    /* Shadows - Deep Red Tinted */
+    --shadow-sm: 0 1px 2px rgba(69, 10, 10, 0.4);
+    --shadow-md: 0 3px 6px rgba(69, 10, 10, 0.5);
+    --shadow-lg: 0 8px 24px rgba(69, 10, 10, 0.6);
+    --shadow-red-glow: 0 0 20px rgba(220, 38, 38, 0.4);
+    --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 200ms ease;
+
+    /* Spacing */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#root {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    position: relative;
+}
+
+/* Armadillo Red Glow Effects */
+#root::before {
+    content: '';
+    position: fixed;
+    top: -30%;
+    left: -20%;
+    width: 50%;
+    height: 60%;
+    background: radial-gradient(ellipse, rgba(220, 38, 38, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#root::after {
+    content: '';
+    position: fixed;
+    bottom: -20%;
+    right: -10%;
+    width: 40%;
+    height: 50%;
+    background: radial-gradient(ellipse, rgba(185, 28, 28, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================
+   SCROLLBAR - Minimal
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-default);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ============================================
+   ANIMATIONS - Subtle
+   ============================================ */
+
+.fade-in {
+    animation: fadeIn var(--transition-normal);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   ANT DESIGN OVERRIDES - Red Theme
+   ============================================ */
+
+/* ============================================
+   COLLAPSED SIDEMENU - Red Theme
+   ============================================ */
+
+.ant-layout-sider.ant-layout-sider-collapsed {
+    background: linear-gradient(180deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%) !important;
+    border-right: 1px solid rgba(239, 68, 68, 0.5) !important;
+    box-shadow: 4px 0 20px rgba(220, 38, 38, 0.3);
+}
+
+.ant-layout-sider.ant-layout-sider-collapsed .ant-menu-dark {
+    background: transparent !important;
+}
+
+.ant-layout-sider.ant-layout-sider-collapsed .ant-menu-dark .ant-menu-item {
+    color: #fecaca !important;
+    background: transparent !important;
+}
+
+.ant-layout-sider.ant-layout-sider-collapsed .ant-menu-dark .ant-menu-item:hover {
+    color: #fef2f2 !important;
+    background: rgba(254, 226, 226, 0.15) !important;
+}
+
+.ant-layout-sider.ant-layout-sider-collapsed .ant-menu-dark .ant-menu-item-selected {
+    color: #fef2f2 !important;
+    background: rgba(254, 226, 226, 0.2) !important;
+}
+
+.ant-layout-sider.ant-layout-sider-collapsed .ant-menu-dark .ant-menu-item .anticon {
+    color: #fef2f2 !important;
+    font-size: 18px;
+}
+
+/* Layout */
+.ant-layout {
+    background: var(--bg-primary) !important;
+}
+
+.ant-layout-sider {
+    background: var(--bg-secondary) !important;
+    border-right: 1px solid var(--border-default);
+    transition: all 0.2s ease;
+}
+
+.ant-layout-header {
+    background: var(--bg-secondary) !important;
+    border-bottom: 1px solid var(--border-default);
+}
+
+/* Menu */
+.ant-menu-dark {
+    background: transparent !important;
+}
+
+.ant-menu-dark .ant-menu-item {
+    color: var(--text-secondary);
+    margin: 4px 8px !important;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.ant-menu-dark .ant-menu-item:hover {
+    color: var(--text-primary);
+    background: var(--bg-tertiary) !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+    background: var(--bg-tertiary) !important;
+    color: var(--text-primary);
+}
+
+.ant-menu-dark .ant-menu-item-selected::after {
+    display: none;
+}
+
+/* Cards */
+.ant-card {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+.ant-card-head {
+    background: transparent !important;
+    border-bottom: 1px solid var(--border-muted) !important;
+    color: var(--text-primary) !important;
+    padding: 12px 20px !important;
+    min-height: auto !important;
+}
+
+.ant-card-head-title {
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    color: var(--text-primary) !important;
+}
+
+.ant-card-body {
+    padding: 20px !important;
+}
+
+/* Stat Cards */
+.stat-card {
+    transition: border-color var(--transition-fast);
+}
+
+.stat-card:hover {
+    border-color: var(--border-default) !important;
+    transform: none;
+    box-shadow: var(--shadow-md);
+}
+
+.chart-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Tables */
+.ant-table {
+    background: transparent !important;
+    border-radius: var(--radius-md);
+}
+
+.ant-table-thead>tr>th {
+    background: var(--bg-tertiary) !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border-bottom: 1px solid var(--border-default) !important;
+    padding: 12px 16px !important;
+}
+
+.ant-table-tbody>tr>td {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-muted) !important;
+    padding: 12px 16px !important;
+}
+
+.ant-table-tbody>tr:hover>td {
+    background: var(--bg-tertiary) !important;
+}
+
+.ant-table-tbody>tr:last-child>td {
+    border-bottom: none !important;
+}
+
+/* Input & Select */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector,
+.ant-picker {
+    background: var(--bg-tertiary) !important;
+    border: 1px solid var(--border-default) !important;
+    color: var(--text-primary) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+.ant-input::placeholder,
+.ant-input-affix-wrapper input::placeholder {
+    color: var(--text-muted) !important;
+}
+
+.ant-input:hover,
+.ant-input-affix-wrapper:hover,
+.ant-select-selector:hover {
+    border-color: var(--text-muted) !important;
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused {
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2) !important;
+}
+
+/* Login Page Inputs - No Border */
+.login-input.ant-input,
+.login-input.ant-input-affix-wrapper,
+.login-input .ant-input {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.login-input.ant-input:focus,
+.login-input.ant-input-affix-wrapper:focus,
+.login-input.ant-input-affix-wrapper-focused {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.ant-select-dropdown {
+    background: var(--bg-elevated) !important;
+    border: 1px solid var(--border-default) !important;
+}
+
+.ant-select-item {
+    color: var(--text-primary) !important;
+}
+
+.ant-select-item-option-active,
+.ant-select-item-option-selected {
+    background: var(--bg-tertiary) !important;
+}
+
+/* Buttons */
+.ant-btn {
+    border-radius: var(--radius-md) !important;
+    font-weight: 500 !important;
+    transition: all var(--transition-fast) !important;
+    box-shadow: none !important;
+}
+
+.ant-btn-default {
+    background: var(--bg-tertiary) !important;
+    border: 1px solid var(--border-default) !important;
+    color: var(--text-primary) !important;
+}
+
+.ant-btn-default:hover {
+    background: var(--bg-elevated) !important;
+    border-color: var(--text-muted) !important;
+    color: var(--text-primary) !important;
+}
+
+.ant-btn-primary {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%) !important;
+    border-color: #dc2626 !important;
+    color: #fff !important;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3) !important;
+}
+
+.ant-btn-primary:hover {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
+    border-color: #ef4444 !important;
+    box-shadow: 0 4px 20px rgba(220, 38, 38, 0.4) !important;
+}
+
+.ant-btn-dangerous,
+.ant-btn-danger {
+    background: var(--danger-subtle) !important;
+    border-color: var(--danger) !important;
+    color: var(--accent-red) !important;
+}
+
+.ant-btn-dangerous:hover {
+    background: var(--danger) !important;
+    color: #fff !important;
+}
+
+/* Tags - Comprehensive Color Theme */
+.ant-tag {
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+    font-size: 11px !important;
+    padding: 2px 8px !important;
+    border: none !important;
+}
+
+/* Success Tag - Green */
+.ant-tag-success {
+    background: rgba(74, 222, 128, 0.2) !important;
+    color: #4ade80 !important;
+}
+
+/* Error Tag - Red */
+.ant-tag-error {
+    background: rgba(239, 68, 68, 0.2) !important;
+    color: #f87171 !important;
+}
+
+/* Warning Tag - Amber */
+.ant-tag-warning {
+    background: rgba(251, 191, 36, 0.2) !important;
+    color: #fbbf24 !important;
+}
+
+/* Blue/Info Tag - Blue */
+.ant-tag-blue {
+    background: rgba(96, 165, 250, 0.2) !important;
+    color: #60a5fa !important;
+}
+
+/* Processing/Cyan Tag - Teal */
+.ant-tag-cyan,
+.ant-tag-processing {
+    background: rgba(34, 211, 238, 0.2) !important;
+    color: #22d3ee !important;
+}
+
+/* Purple/Magenta Tags - For special categories */
+.ant-tag-purple,
+.ant-tag-magenta {
+    background: rgba(192, 132, 252, 0.2) !important;
+    color: #c084fc !important;
+}
+
+/* Orange Tag - For medium priority */
+.ant-tag-orange {
+    background: rgba(251, 146, 60, 0.2) !important;
+    color: #fb923c !important;
+}
+
+/* Gold/Yellow Tag */
+.ant-tag-gold,
+.ant-tag-yellow {
+    background: rgba(250, 204, 21, 0.2) !important;
+    color: #facc15 !important;
+}
+
+/* Volcano/Red Dark Tag - Critical */
+.ant-tag-volcano,
+.ant-tag-red {
+    background: rgba(220, 38, 38, 0.25) !important;
+    color: #dc2626 !important;
+}
+
+/* Lime/Green Light Tag */
+.ant-tag-lime,
+.ant-tag-green {
+    background: rgba(132, 204, 22, 0.2) !important;
+    color: #84cc16 !important;
+}
+
+/* Geekblue Tag */
+.ant-tag-geekblue {
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: #818cf8 !important;
+}
+
+/* Default/Generic Tags - Light Red Theme */
+.ant-tag-default {
+    background: rgba(220, 38, 38, 0.15) !important;
+    color: #fecaca !important;
+}
+
+/* Modal */
+.ant-modal-content {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+.ant-modal-header {
+    background: transparent !important;
+    border-bottom: 1px solid var(--border-muted) !important;
+}
+
+.ant-modal-title {
+    color: var(--text-primary) !important;
+}
+
+.ant-modal-close-x {
+    color: var(--text-secondary) !important;
+}
+
+.ant-modal-footer {
+    border-top: 1px solid var(--border-muted) !important;
+}
+
+/* Form */
+.ant-form-item-label>label {
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+}
+
+/* Divider */
+.ant-divider {
+    border-color: var(--border-muted) !important;
+}
+
+.ant-divider-inner-text {
+    color: var(--text-secondary) !important;
+}
+
+/* Switch */
+.ant-switch {
+    background: var(--bg-tertiary) !important;
+}
+
+.ant-switch-checked {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%) !important;
+}
+
+/* Statistic */
+.ant-statistic-title {
+    color: var(--text-secondary) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+.ant-statistic-content {
+    color: var(--text-primary) !important;
+    font-size: 24px !important;
+    font-weight: 600 !important;
+}
+
+/* Alert */
+.ant-alert {
+    border-radius: var(--radius-md) !important;
+}
+
+.ant-alert-error {
+    background: var(--danger-subtle) !important;
+    border: 1px solid rgba(248, 81, 73, 0.4) !important;
+}
+
+.ant-alert-warning {
+    background: var(--warning-subtle) !important;
+    border: 1px solid rgba(187, 128, 9, 0.4) !important;
+}
+
+/* Spin */
+.ant-spin-dot-item {
+    background-color: var(--accent-blue) !important;
+}
+
+/* Tooltip */
+.ant-tooltip-inner {
+    background: var(--bg-elevated) !important;
+    border: 1px solid var(--border-default) !important;
+}
+
+/* Empty */
+.ant-empty-description {
+    color: var(--text-muted) !important;
+}
+
+/* ============================================
+   CHART STYLES
+   ============================================ */
+
+.recharts-wrapper {
+    font-family: 'Inter', sans-serif !important;
+}
+
+.recharts-cartesian-grid line {
+    stroke: var(--border-muted) !important;
+}
+
+.recharts-text {
+    fill: var(--text-secondary) !important;
+    font-size: 12px !important;
+}
+
+.recharts-legend-item-text {
+    color: var(--text-secondary) !important;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+    background: var(--bg-elevated) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.text-primary {
+    color: var(--text-primary);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.bg-primary {
+    background: var(--bg-primary);
+}
+
+.bg-secondary {
+    background: var(--bg-secondary);
+}
+
+.bg-tertiary {
+    background: var(--bg-tertiary);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .ant-card-body {
+        padding: 16px !important;
+    }
+
+    .ant-statistic-content {
+        font-size: 20px !important;
+    }
+}
