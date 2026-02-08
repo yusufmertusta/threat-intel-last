@@ -1,0 +1,16 @@
+[Unit]
+Description=Cyber Threat Intel On-Prem Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/user1/threat-intel
+EnvironmentFile=/home/user1/threat-intel/.env
+ExecStart=/home/user1/threat-intel/venv/bin/uvicorn backend.onprem.main:app --host 0.0.0.0 --port 9000
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/user1/threat-intel/onprem.log
+StandardError=append:/home/user1/threat-intel/onprem.log
+
+[Install]
+WantedBy=default.target

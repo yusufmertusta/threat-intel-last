@@ -1,0 +1,15 @@
+[Unit]
+Description=Threat Intel Cloud Service
+After=network.target postgresql.service
+
+[Service]
+User=s3e
+Group=s3e
+WorkingDirectory=/home/s3e/threat-intel
+Environment="PATH=/home/s3e/threat-intel/venv/bin"
+ExecStart=/home/s3e/threat-intel/venv/bin/uvicorn backend.cloud.main:app --host 0.0.0.0 --port 9000 --env-file .env --workers 4
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

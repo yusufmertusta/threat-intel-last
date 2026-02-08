@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlmodel
+requests
+sshtunnel
+python-multipart
+passlib[bcrypt]
+python-jose[cryptography]
+bcrypt
+psycopg2-binary
